@@ -1,0 +1,135 @@
+{
+  "name": "image genration",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "/mage_generation",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -368,
+        0
+      ],
+      "id": "c0968542-4911-4340-8349-ef795e22ce80",
+      "name": "Webhook",
+      "webhookId": "acf56b08-7d9d-4ceb-b0e8-ddc7f881b2e2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "774218c2-b876-4f70-a657-f056108008ec",
+              "name": "body.prompt",
+              "value": "={{ $json.body.prompt }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "4313e5ca-6e15-4e00-bc3b-0b3625310123",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "prompt": "=genrate the iamge from given prompt {{ $json.body.prompt }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 2.1,
+      "position": [
+        112,
+        0
+      ],
+      "id": "9edf5948-9030-4dba-a339-46f8d027ed8e",
+      "name": "Generate an image",
+      "credentials": {
+        "openAiApi": {
+          "id": "x0sPQeSgKb7W54pH",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "image",
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash-image",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash-image (Nano Banana)"
+        },
+        "prompt": "={{ $json.body.prompt }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        416,
+        16
+      ],
+      "id": "e7091483-c751-40f0-943d-3c7ca9d17915",
+      "name": "Generate an image1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "GUBmmIZUAVrhvQnM",
+          "name": "Google Gemini(PaLM) Api account 3"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Generate an image",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate an image": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "9a181df8-c0bc-4c8b-a961-78c7cc37cb85",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "93e98889dfb272df4b91862aba5742107b8a408a206027c2917842b412501c48"
+  },
+  "id": "Kx48d-CRdwjE91Xrc146o",
+  "tags": []
+}
